@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alex knight — Python Developer Portfolio & Resume</title>
+  <meta name="description" content="Alex knight — Senior Python Developer. Portfolio showcasing projects, resume, open-source contributions, and contact." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+ <style>
+/* -----------------------------
+Theme variables (dark-first)
+----------------------------- */
+:root{
+--bg: #000000; /* deep black base */
+--card: rgba(255,255,255,0.03);
+--muted: rgba(255,255,255,0.72);
+--muted-2: rgba(255,255,255,0.55);
+--accent-grad: linear-gradient(90deg,#7c3aed,#06b6d4);
+--glass: rgba(255,255,255,0.04);
+--glass-2: rgba(255,255,255,0.02);
+--glass-border: rgba(255,255,255,0.06);
+--text: #e9f1ff;
+--shadow: 0 10px 40px rgba(2,6,23,0.7);
+--radius: 14px;
+--max-width: 1100px;
+font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+--transition: 220ms ease;
+}
+
+
+/* Light theme overrides */
+[data-theme="light"]{
+--bg: #f8fafc;
+--card: rgba(2,6,23,0.03);
+--muted: rgba(30,41,59,0.7);
+--muted-2: rgba(30,41,59,0.54);
+--accent-grad: linear-gradient(90deg,#2563eb,#06b6d4);
+--glass: rgba(255,255,255,0.6);
+--glass-2: rgba(255,255,255,0.8);
+--glass-border: rgba(2,6,23,0.06);
+--text: #071124;
+--shadow: 0 8px 30px rgba(2,6,23,0.08);
+}
+
+
+/* -----------------------------
+Base resets + layout
+----------------------------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+:root, html, body { transition: background-color var(--transition), color var(--transition); }
+
+
+body{
+background-color:var(--bg);
+color:var(--text);
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+line-height:1.45;
+padding:36px 20px;
+display:flex;justify-content:center;
+font-size:16px;
+position:relative;
+overflow-x:hidden;
+}
+
+
+.wrap{position:relative;z-index:1;width:100%;max-width:var(--max-width)}
+
+
+/* -----------------------------
+Decorative background layers
+----------------------------- */
+body::before{
+content:'';position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0.12;
+background: radial-gradient(600px 400px at 8% 20%, rgba(124,58,237,0.14), transparent),
+radial-gradient(500px 300px at 88% 80%, rgba(6,182,212,0.12), transparent);
+filter:blur(40px);
+animation: drift 12s linear infinite;
+}
+@keyframes drift{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-8px) rotate(1deg)}}
+
+
+body::after{
+content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.06;background-image:radial-gradient(rgba(255,255,255,0.8) 0.6px, transparent 0.6px);background-size:30px 30px;mix-blend-mode:overlay;}
+
+
+/* -----------------------------
+Header / Nav
+----------------------------- */
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #111827 0%, #0b1220 100%);
+  display: grid;
+  place-items: center;
+  color: #ffffff; /* Fixed to white text */
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+}
+
+nav{display:flex;gap:12px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:10px;font-weight:600;transition:color var(--transition), background var(--transition)}
+nav a:hover{color:var(--text);background:var(--glass-2)}
+
+
+/* -----------------------------
+Hero / profile / layout
+----------------------------- */
+.hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:36px}
+@media (max-width:900px){.hero{grid-template-columns:1fr;}header{flex-direction:column;align-items:flex-start;gap:14px}}
+
+
+.card{
+background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));
+border:1px solid var(--glass-border);
+border-radius:var(--radius);
+padding:28px;
+box-shadow:var(--shadow);
+backdrop-filter:blur(6px);
+}
+
+
+.hero-left h1{font-size:clamp(28px,4vw,44px);margin-bottom:10px;color:var(--text)}
+.hero-left p.lead{color:var(--muted);margin-bottom:18px}
+
+
+.ctas{display:flex;gap:12px}
+.btn{padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+.btn-primary{background:var(--accent-grad);color:#fff;box-shadow:0 8px 30px rgba(76,29,149,0.22)}
+.btn-ghost{background:transparent;border:1px solid var(--glass-border);color:var(--text)}
+
+
+.profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b1220, #0f172a);
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff; /* Fixed to white */
+  border: 1px solid var(--glass-border);
+}
+.role{color:var(--muted);font-weight:600}
+
+
+/* -----------------------------
+Projects grid
+----------------------------- */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media (max-width:900px){.projects-grid{grid-template-columns:repeat(1,1fr);} }
+
+
+.project{
+position:relative;overflow:hidden;border-radius:12px;padding:16px;background:linear-gradient(180deg, rgba(255,255,255,0.012), transparent);border:1px solid rgba(255,255,255,0.03);transition:transform .36s, box-shadow .36s, background var(--transition);
+}
+.project:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+
+
+/* Make project headings + body follow theme variables */
+.project h3{margin-bottom:6px;color:var(--text)}
+.project p{color:var(--muted-2);font-size:14px}
+.tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tag{padding:6px 8px;border-radius:8px;font-size:12px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text)}
+
+
+/* -----------------------------
+Skills
+----------------------------- */
+.skills{display:flex;gap:12px;flex-wrap:wrap}
+.skill{flex:1 1 140px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.012), transparent);border:1px solid rgba(255,255,255,0.03)}
+.skill h4{margin-bottom:6px;color:var(--text)}
+.bar{height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+.bar > span{display:block;height:100%;width:60%;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#06b6d4)}
+
+
+/* -----------------------------
+Forms, resume, footer
+----------------------------- */
+form{display:grid;gap:12px}
+input,textarea{padding:12px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:var(--text);outline:none}
+textarea{min-height:120px}
+
+
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+
+
+.mini-nav{display:flex;gap:8px;align-items:center}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:var(--glass-2);cursor:pointer;color:var(--text)}
+
+
+/* Resume styles */
+.resume{display:grid;grid-template-columns:1fr 340px;gap:20px}
+.resume-left{padding:12px}
+.resume-right{padding:12px}
+@media (max-width:900px){.resume{grid-template-columns:1fr}}
+
+
+.badge{display:inline-block;padding:6px 8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);font-size:13px;margin-right:8px;color:var(--text)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" style="color">AK</div>
+        <div>
+          <div style="font-weight:800">Alex knight</div>
+          <div style="font-size:13px;color:var(--muted)">Senior Python Developer • Backend & Automation • Open-source</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+        <div class="mini-nav">
+          <div class="theme-toggle" id="themeToggle">☾</div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="card">
+            <div style="position:relative;z-index:2">
+              <h1 class="reveal">Hi — I'm <span style="background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent;">Alex knight</span></h1>
+              <p class="lead reveal">
+			  
+			  
+
+Proficient in Python with a strong foundation in data structures, algorithms, and object-oriented design (OOP).
+Experienced in developing scalable, distributed applications and deploying solutions on AWS/GCP cloud environments.
+Proficient in API integration, database management (MySQL, PostgreSQL, MongoDB), and performance optimization.
+Knowledgeable in secure coding practices, authentication, and access control for robust application development.
+Passionate about problem-solving, system design, and building high-performance software solutions.
+
+			  </p>
+
+              <div style="margin-bottom:12px" class="reveal">
+                <strong>Now:</strong> Senior Python Developer at <span class="badge">Nebula Tech</span>
+              </div>
+
+              <div class="ctas reveal">
+                <a class="btn btn-primary" href="#projects">View Projects</a>
+                <a class="btn btn-ghost" href="#resume">Download Resume</a>
+              </div>
+
+              <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap" class="reveal">
+                <a href="https://github.com/alexknight" aria-label="GitHub" title="GitHub">GitHub</a>
+                <a href="https://www.linkedin.com/in/alex-knight" aria-label="LinkedIn" title="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="Blog" title="Blog">Blog</a>
+              </div>
+
+            </div>
+            <div class="blob" aria-hidden="true"></div>
+          </div>
+
+          <div style="margin-top:18px;" class="reveal card">
+            <h3 style="margin-bottom:10px">Featured Project</h3>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:86px;height:64px;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:8px;display:grid;place-items:center;color:white;font-weight:700">API</div>
+              <div>
+                <div style="font-weight:700">EventStream — Real-time Event Processing</div>
+                <div style="color:var(--muted);font-size:13px">A resilient Python event processing pipeline using FastAPI, Redis Streams, and Docker — built for high-throughput analytics.</div>
+                <div style="margin-top:8px"><a href="#projects">Live demo</a> · <a href="#projects">Source</a></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="card profile reveal">
+          <div class="avatar">AK</div>
+          <div style="font-weight:700">Alex knight</div>
+          <div class="role">Senior Python Developer</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn btn-ghost" href="#contact">Hire me</a>
+          </div>
+
+          <div style="width:100%;margin-top:12px;text-align:left">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Quick stats</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;padding:10px;border-radius:8px;background:var(--glass);text-align:center">8+ Projects</div>
+              <div style="flex:1;padding:10px;border-radius:8px;background:var(--glass);text-align:center">5 Open Source</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <div style="flex:1;padding:10px;border-radius:8px;background:var(--glass);text-align:center">10k+ Downloads</div>
+              <div style="flex:1;padding:10px;border-radius:8px;background:var(--glass);text-align:center">3 Hackathon Wins</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" style="margin-top:12px">
+        <h2 style="margin-bottom:12px">Projects</h2>
+        <div class="projects-grid">
+          <article class="project reveal">
+            <h3>EventStream</h3>
+            <p>Real-time event processing pipeline for analytics with exactly-once semantics using Redis Streams and Apache Parquet output for downstream analytics.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Redis</span></div>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Role: Lead engineer · Dockerized · CI</div>
+          </article>
+
+          <article class="project reveal">
+            <h3>AutoDeploy</h3>
+            <p>CI/CD microtool (Python) to build and deploy lightweight services with health checks and canary rollouts — integrates with GitHub Actions.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span></div>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Role: Creator · Open-source</div>
+          </article>
+
+          <article class="project reveal">
+            <h3>ImageOpt</h3>
+            <p>CLI tool that optimizes images during build time using Pillow, WebP conversion and lossless compression. Used in multiple static sites to reduce bandwidth.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">Pillow</span></div>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Role: Maintainer · PyPI</div>
+          </article>
+
+          <article class="project reveal">
+            <h3>DataNexus</h3>
+            <p>ETL pipelines for ingesting, validating and loading telemetry data into Postgres and S3. Includes schema versioning and test harness.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">Postgres</span></div>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Role: Data engineer · Tests & monitoring</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" style="margin-top:28px">
+        <h2 style="margin-bottom:12px">Skills</h2>
+        <div class="card">
+          <div class="skills">
+            <div class="skill reveal">
+              <h4>Python</h4>
+              <div class="bar"><span style="width:95%"></span></div>
+            </div>
+            <div class="skill reveal">
+              <h4>Backend (APIs & Services)</h4>
+              <div class="bar"><span style="width:90%"></span></div>
+            </div>
+            <div class="skill reveal">
+              <h4>Data Engineering</h4>
+              <div class="bar"><span style="width:80%"></span></div>
+            </div>
+            <div class="skill reveal">
+              <h4>Testing & CI</h4>
+              <div class="bar"><span style="width:85%"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume" style="margin-top:28px">
+        <h2 style="margin-bottom:12px">Resume</h2>
+        <div class="card resume">
+          <div class="resume-left">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div>
+                <h3 style="margin-bottom:4px">Alex knight</h3>
+                <div style="color:var(--muted);font-size:14px">Senior Python Developer • Backend & Automation</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">Nebula Tech</div>
+                <div style="color:var(--muted);font-size:13px">Bengaluru, India</div>
+              </div>
+            </div>
+
+            <p style="color:var(--muted);margin-bottom:10px">Experienced backend engineer focused on building resilient, testable systems and automation tooling. Strong background in Python, microservices, and data pipelines. Comfortable driving projects from prototype to production with solid testing and observability.</p>
+
+            <h4 style="margin-top:12px">Experience</h4>
+            <div style="margin-top:8px">
+              <strong>Nebula Tech — Senior Python Developer</strong>
+              <div style="color:var(--muted);font-size:13px">Jun 2022 — Present</div>
+              <ul style="margin-top:6px;color:var(--muted)">
+                <li>Designed and led EventStream: a fault-tolerant Python event ingestion pipeline handling 50k events/min with Redis Streams and FastAPI.</li>
+                <li>Built CI/CD microtools and automated canary deployments, reducing release incidents by 40%.</li>
+                <li>Mentored junior engineers, established code review standards and testing guidelines.</li>
+              </ul>
+            </div>
+
+            <div style="margin-top:8px">
+              <strong>Orbit Labs — Python Engineer</strong>
+              <div style="color:var(--muted);font-size:13px">Aug 2019 — May 2022</div>
+              <ul style="margin-top:6px;color:var(--muted)">
+                <li>Implemented ETL pipelines for telemetry data using Airflow, Postgres and S3.</li>
+                <li>Created ImageOpt CLI used to reduce asset sizes by 55% across sites.</li>
+              </ul>
+            </div>
+
+            <h4 style="margin-top:12px">Education</h4>
+            <div style="margin-top:6px;color:var(--muted)">
+              <strong>B.Tech, Computer Science</strong> — Indian Institute of Technology, 2015 — 2019
+            </div>
+
+            <h4 style="margin-top:12px">Certificates</h4>
+            <ul style="color:var(--muted)">
+              <li>AWS Certified Developer – Associate</li>
+              <li>PCAP – Certified Associate in Python Programming</li>
+              <li>Coursera: Data Engineering on Google Cloud</li>
+            </ul>
+
+            <h4 style="margin-top:12px">Achievements</h4>
+            <ul style="color:var(--muted)">
+              <li>Winner — DevOps Hack 2023 (Automated Release Runner)</li>
+              <li>Top contributor to ImageOpt (5k+ weekly downloads)</li>
+              <li>Speaker at PyCon India 2024 — "Building resilient Python pipelines"</li>
+            </ul>
+
+          </div>
+
+          <aside class="resume-right">
+            <div style="margin-bottom:12px">
+              <h4>Contact</h4>
+              <div style="color:var(--muted)">Email: alex.knight@example.com</div>
+              <div style="color:var(--muted)">GitHub: github.com/alexknight</div>
+              <div style="color:var(--muted)">LinkedIn: linkedin.com/in/alex-knight</div>
+            </div>
+
+            <div style="margin-bottom:12px">
+              <h4>Tech</h4>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span class="badge">Python</span>
+                <span class="badge">FastAPI</span>
+                <span class="badge">Django</span>
+                <span class="badge">Redis</span>
+                <span class="badge">Postgres</span>
+                <span class="badge">Docker</span>
+                <span class="badge">Airflow</span>
+                <span class="badge">Pytest</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px">
+              <h4>Open Source</h4>
+              <div style="color:var(--muted);font-size:13px">Maintainer of <strong>ImageOpt</strong>. Contributed to <strong>AutoDeploy</strong> and multiple data tooling repos.</div>
+            </div>
+
+            <div style="margin-bottom:12px">
+              <h4>Speaking & Mentoring</h4>
+              <div style="color:var(--muted);font-size:13px">Speaker at PyCon India 2024. Mentor at local developer meetups and code reviews program.</div>
+            </div>
+
+       
+          </aside>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:28px">
+        <h2 style="margin-bottom:12px">Contact</h2>
+        <div class="card">
+          <form onsubmit="sendEmail(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <textarea id="message" placeholder="Message"></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="btn btn-primary" type="submit">Send</button>
+              <a class="btn btn-ghost" href="mailto:alex.knight@example.com">Email me</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        Built with ❤️ — <a href="https://github.com/alexknight">GitHub</a> · <a href="#">Twitter</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if(saved) root.setAttribute('data-theme', saved);
+    themeToggle.addEventListener('click', ()=>{
+      const current = root.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    const heading = document.querySelector('.hero-left h1');
+    if(heading){
+      const txt = heading.textContent;
+      heading.textContent='';
+      let i=0;
+      const t = setInterval(()=>{heading.textContent += txt[i]||''; i++; if(i>txt.length) clearInterval(t)},20);
+    }
+
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    function sendEmail(e){
+      e.preventDefault();
+      const n=document.getElementById('name').value;
+      const em=document.getElementById('email').value;
+      const msg=document.getElementById('message').value;
+      const body = encodeURIComponent(`Name: ${n}%0AEmail: ${em}%0A%0A${msg}`);
+      window.location.href = `mailto:alex.knight@example.com?subject=${encodeURIComponent('Portfolio contact from '+n)}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
